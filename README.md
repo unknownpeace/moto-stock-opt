@@ -10,6 +10,6 @@
 - **Очистка bloatware и новых профилей**: деблоат стокового мусора (`optimize.sh`) для основного и новых пользователей Android (Work Profile / Island / Shelter), плюс кнопка **Action** в KernelSU Manager для мгновенной очистки нового профиля.
 
 ## Установка
-1. Установите `KernelSU` и `meta-overlayfs`.
+1. Установите **KernelSU** и метамодуль [`meta-overlayfs`](https://github.com/KernelSU-Modules-Repo/meta-overlayfs/releases/latest) (нужен для монтирования `product/`-оверлея; свежий `meta-overlayfs.zip` также прикреплён рядом в разделе **Releases**).
 2. Установите `moto_stock_opt.zip` из раздела **Releases** (или соберите из исходников).
 3. Перезагрузите смартфон.
