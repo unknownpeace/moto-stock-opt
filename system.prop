@@ -1,0 +1,3 @@
+persist.traced.enable=0
+debug.atrace.tags.enableflags=0
+ro.boot.wificountrycode=DE

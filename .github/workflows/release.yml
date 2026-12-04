@@ -1,0 +1,31 @@
+name: Build KernelSU Module ZIP
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package moto_stock_opt.zip
+        run: |
+          mkdir -p build
+          cp -r action.sh customize.sh module.prop optimize.sh service.sh system.prop uninstall.sh product build/
+          cd build
+          zip -r ../moto_stock_opt.zip .
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: moto_stock_opt
+          path: moto_stock_opt.zip
+      - name: Release on tag
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: moto_stock_opt.zip
