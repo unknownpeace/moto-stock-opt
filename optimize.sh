@@ -37,6 +37,7 @@ com.google.android.partnersetup
 com.android.providers.partnerbookmarks
 com.taboola.mip
 com.dti.motorola
+com.dti.amx
 com.inmobi.weather
 com.handmark.expressweather
 com.indus.appstore
@@ -190,6 +191,41 @@ com.motorola.dolby.dolbyui
 com.motorola.securevault
 com.motorola.personalize
 com.motorola.sstservice
+com.android.printspooler
+com.android.wallpaper.livepicker
+com.android.cts.ctsshim
+com.android.bookmarkprovider
+com.android.calllogbackup
+com.android.sharedstoragebackup
+com.android.wallpaperbackup
+com.motorola.faceunlock
+com.motorola.screenshoteditor
+com.motorola.android.overlay.appclone
+com.motorola.android.settings.overlay.appclone
+com.android.theme.font.Exo2Regular
+com.android.theme.font.RobotoSlabRegular
+com.android.theme.font.RookeryRegular
+com.android.theme.font.SpaceGrotesk
+com.android.theme.font.WorkSans
+com.android.theme.icon.pebble
+com.android.theme.icon.round
+com.android.theme.icon.roundedrect
+com.android.theme.icon.teardrop
+com.google.android.apps.wallpaper
+com.android.DeviceAsWebcam
+com.android.emergency
+com.google.android.overlay.gmsconfig.personalsafety
+"
+
+WORK_UNINSTALL_LIST="
+com.google.android.contacts
+com.google.android.deskclock
+com.google.android.calculator
+com.google.android.dialer
+com.google.android.apps.messaging
+com.google.android.printservice.recommendation
+com.android.dreams.basic
+com.android.bips
 "
 
 optimize_user() {
@@ -205,13 +241,16 @@ optimize_user() {
     settings put --user "$u" secure charging_vibration_enabled 0
     settings put --user "$u" secure double_tap_to_sleep 1
     settings put --user "$u" secure lock_screen_allow_private_notifications 0
+    settings put --user "$u" secure send_action_app_error 0
 
     pm enable --user "$u" com.google.mainline.telemetry >/dev/null 2>&1
     pm enable --user "$u" com.google.mainline.adservices >/dev/null 2>&1
 
-    for app in com.amazon.appmanager com.motorola.paks com.motorola.paks.notification com.payjoy.access; do
+    for app in com.amazon.appmanager com.motorola.paks com.motorola.paks.notification com.motorola.ccc.devicemanagement com.payjoy.access; do
         cmd appops set --user "$u" "$app" RUN_IN_BACKGROUND ignore >/dev/null 2>&1
         cmd appops set --user "$u" "$app" RUN_ANY_IN_BACKGROUND ignore >/dev/null 2>&1
+        cmd appops set --user "$u" "$app" POST_NOTIFICATION ignore >/dev/null 2>&1
+        am set-standby-bucket --user "$u" "$app" restricted >/dev/null 2>&1
     done
     cmd appops set --user "$u" com.motorola.paks.notification WAKE_LOCK ignore >/dev/null 2>&1
 
@@ -222,6 +261,12 @@ optimize_user() {
     for p in $UNINSTALL_LIST; do
         pm uninstall --user "$u" "$p" >/dev/null 2>&1
     done
+
+    if [ "$u" != "0" ] && { cmd user list 2>/dev/null | grep -E "UserInfo\{${u}:.*MANAGED_PROFILE" >/dev/null 2>&1 || pm list users | grep -E "UserInfo\{${u}:Work:" >/dev/null 2>&1; }; then
+        for p in $WORK_UNINSTALL_LIST; do
+            pm uninstall --user "$u" "$p" >/dev/null 2>&1
+        done
+    fi
 
     if ! grep -qx "$u" "$CLEANED_FILE" 2>/dev/null; then
         echo "$u" >> "$CLEANED_FILE"

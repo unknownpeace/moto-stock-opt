@@ -1,6 +1,6 @@
 id=moto_stock_opt
 name=Moto G56 Stock Optimizer
-version=v1.2
-versionCode=3
+version=v1.3
+versionCode=4
 author=neko
 description=Clean KernelSU optimizer: Wi-Fi 5GHz (DE), 120Hz/0.5x/freezer, silent/no-haptic (keeps keyboard vibro & 80% overcharge), AmazonAppManager overlay, Action button for instant new-profile cleanup

@@ -41,6 +41,10 @@ settings put global ble_scan_always_enabled 0
 settings put global mobile_data_always_on 0
 settings put global wifi_networks_available_notification_on 0
 settings put global activity_starts_logging_enabled 0
+settings put global send_action_app_error 0
+for dpkg in com.motorola.brapps com.dti.motorola com.aura.oobe.motorola com.ironsource.appcloud.oobe.hutchison; do
+    dumpsys deviceidle whitelist "-$dpkg" >/dev/null 2>&1
+done
 
 # 4. Optimize any new or uncleaned user profiles once
 sh "$MODDIR/optimize.sh"
