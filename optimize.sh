@@ -14,6 +14,7 @@ com.google.android.apps.carrier.carrierwifi
 com.motorola.nfwlocationattribution
 com.android.devicediagnostics
 com.motorola.mobiledesktop.core
+com.google.android.safetycore
 "
 
 UNINSTALL_LIST="
@@ -90,7 +91,6 @@ com.google.android.tts
 com.google.android.projection.gearhead
 com.google.ar.core
 com.google.android.apps.turbo
-com.google.android.safetycore
 com.google.android.gms.location.history
 com.google.ambient.streaming
 com.google.android.apps.restore
