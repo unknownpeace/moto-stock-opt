@@ -1,3 +1,6 @@
 persist.traced.enable=0
 debug.atrace.tags.enableflags=0
 ro.boot.wificountrycode=DE
+persist.vendor.log.tel_log_ctrl=0
+persist.sys.moto_perf_monitor=false
+persist.sys.lmk.reportkills=false

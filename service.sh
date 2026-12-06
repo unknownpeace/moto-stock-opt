@@ -1,5 +1,6 @@
 #!/system/bin/sh
-MODDIR=${0%/*}
+MODDIR="$(CDPATH= cd -- "${0%/*}" 2>/dev/null && pwd -P)"
+[ "${0%/*}" = "$0" ] && MODDIR="."
 STATE_DIR="/data/adb/moto_stock_opt"
 LOG_FILE="$STATE_DIR/opt.log"
 
@@ -10,9 +11,9 @@ while [ "$(getprop sys.boot_completed)" != "1" ]; do
 done
 sleep 6
 
-echo "$(date): moto_stock_opt service started" > "$LOG_FILE"
+echo "$(date): moto_stock_opt v2.0 service started" > "$LOG_FILE"
 
-# 1. Wi-Fi 5GHz (DE) — wait briefly until wifi service is ready, then exit
+# 1. Wi-Fi 5GHz (DE)
 (
     for _i in $(seq 1 20); do
         if cmd wifi force-country-code enabled DE >/dev/null 2>&1; then
@@ -23,12 +24,33 @@ echo "$(date): moto_stock_opt service started" > "$LOG_FILE"
     done
 ) </dev/null >/dev/null 2>&1 &
 
-# 2. TCP FastOpen
-if [ -w /proc/sys/net/ipv4/tcp_fastopen ]; then
-    echo 3 > /proc/sys/net/ipv4/tcp_fastopen 2>/dev/null
-fi
+# 2. Network & VM (Kernel 6.12, zero netfilter/routing touch)
+[ -w /proc/sys/net/ipv4/tcp_fastopen ] && echo 3 > /proc/sys/net/ipv4/tcp_fastopen 2>/dev/null || true
+[ -w /proc/sys/net/core/default_qdisc ] && echo fq_codel > /proc/sys/net/core/default_qdisc 2>/dev/null || true
+[ -w /proc/sys/vm/vfs_cache_pressure ] && echo 60 > /proc/sys/vm/vfs_cache_pressure 2>/dev/null || true
+[ -w /proc/sys/vm/swappiness ] && echo 60 > /proc/sys/vm/swappiness 2>/dev/null || true
 
-# 3. Global Display, Freezer, Privacy (NO GPS changes, keeps keyboard vibro)
+# 3. UFS Storage I/O tuning (low latency, no bfq overhead)
+for q in /sys/block/sd*/queue; do
+    [ -d "$q" ] || continue
+    [ -w "$q/read_ahead_kb" ] && echo 128 > "$q/read_ahead_kb" 2>/dev/null || true
+    [ -w "$q/iostats" ] && echo 0 > "$q/iostats" 2>/dev/null || true
+    [ -w "$q/add_random" ] && echo 0 > "$q/add_random" 2>/dev/null || true
+    if [ -w "$q/scheduler" ] && grep -q 'mq-deadline' "$q/scheduler" 2>/dev/null; then
+        echo mq-deadline > "$q/scheduler" 2>/dev/null || true
+    fi
+done
+
+# 4. Uclamp UI smoothness & background power cap
+[ -w /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive ] && echo 1 > /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 2>/dev/null || true
+[ -w /dev/cpuctl/top-app/cpu.uclamp.min ] && echo 10 > /dev/cpuctl/top-app/cpu.uclamp.min 2>/dev/null || true
+[ -w /dev/cpuctl/background/cpu.uclamp.max ] && echo 50 > /dev/cpuctl/background/cpu.uclamp.max 2>/dev/null || true
+[ -w /dev/cpuctl/system-background/cpu.uclamp.max ] && echo 60 > /dev/cpuctl/system-background/cpu.uclamp.max 2>/dev/null || true
+
+# 5. MediaTek GED debug log suppression
+[ -w /sys/module/ged/parameters/gpu_opp_logs_enable ] && echo 0 > /sys/module/ged/parameters/gpu_opp_logs_enable 2>/dev/null || true
+
+# 6. Global Display, Freezer, Privacy
 settings put system peak_refresh_rate 120.0
 settings put system min_refresh_rate 30.0
 settings put global disable_window_blurs 1
@@ -42,15 +64,17 @@ settings put global mobile_data_always_on 0
 settings put global wifi_networks_available_notification_on 0
 settings put global activity_starts_logging_enabled 0
 settings put global send_action_app_error 0
-for dpkg in com.motorola.brapps com.dti.motorola com.aura.oobe.motorola com.ironsource.appcloud.oobe.hutchison; do
+settings put global upload_apk_enable 0
+settings put global ram_expand_size 0
+
+for dpkg in com.motorola.brapps com.dti.motorola com.aura.oobe.motorola com.ironsource.appcloud.oobe.hutchison \
+    com.motorola.ccc.ota com.motorola.ccc.devicemanagement com.motorola.paks \
+    com.motorola.android.provisioning com.motorola.installer com.motorola.entitlement \
+    com.motorola.carriersettingsext; do
     dumpsys deviceidle whitelist "-$dpkg" >/dev/null 2>&1
 done
 
-# 4. Optimize any new or uncleaned user profiles once
+# 7. Optimize any new or uncleaned user profiles
 sh "$MODDIR/optimize.sh"
 
-# 5. Lightweight storage & ART cleanup
-sm fstrim >/dev/null 2>&1
-pm art cleanup >/dev/null 2>&1
-
-echo "$(date): moto_stock_opt finished cleanly (no background loop)" >> "$LOG_FILE"
+echo "$(date): moto_stock_opt v2.0 finished cleanly" >> "$LOG_FILE"

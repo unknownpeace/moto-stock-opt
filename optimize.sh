@@ -1,7 +1,9 @@
 #!/system/bin/sh
 STATE_DIR="/data/adb/moto_stock_opt"
-CLEANED_FILE="$STATE_DIR/cleaned_users"
+CLEANED_FILE="$STATE_DIR/cleaned_v2"
 LOG_FILE="$STATE_DIR/opt.log"
+FORCE=0
+[ "$1" = "--force" ] && FORCE=1
 
 mkdir -p "$STATE_DIR"
 touch "$CLEANED_FILE"
@@ -15,6 +17,15 @@ com.motorola.nfwlocationattribution
 com.android.devicediagnostics
 com.motorola.mobiledesktop.core
 com.google.android.safetycore
+com.motorola.securevault
+com.motorola.ccc.ota
+com.motorola.ccc.devicemanagement
+com.motorola.paks.notification
+com.motorola.android.provisioning
+com.motorola.installer
+com.motorola.carriersettingsext
+com.motorola.entitlement
+com.motorola.appdirectedsmsproxy
 "
 
 UNINSTALL_LIST="
@@ -172,10 +183,7 @@ com.motorola.android.server.telecom.overlay.jp
 com.motorola.easyprefix
 com.motorola.gesture
 com.motorola.hiddenmenuapp
-com.motorola.revoker.services
 com.motorola.safetycenter.resources.overlay
-com.motorola.slpc_sys
-com.motorola.systemserver
 com.google.android.overlay.gmsconfig.photos
 com.google.android.overlay.gmsconfig.searchselector
 com.android.wifi.resources.overlay.WifiVodafoneOverlay
@@ -186,7 +194,6 @@ com.google.android.apps.docs
 com.google.android.apps.maps
 com.google.android.apps.photos
 com.google.android.gm
-com.google.android.youtube
 com.motorola.dolby.dolbyui
 com.motorola.securevault
 com.motorola.personalize
@@ -213,8 +220,6 @@ com.android.theme.icon.roundedrect
 com.android.theme.icon.teardrop
 com.google.android.apps.wallpaper
 com.android.DeviceAsWebcam
-com.android.emergency
-com.google.android.overlay.gmsconfig.personalsafety
 "
 
 WORK_UNINSTALL_LIST="
@@ -226,6 +231,21 @@ com.google.android.apps.messaging
 com.google.android.printservice.recommendation
 com.android.dreams.basic
 com.android.bips
+com.android.vending
+com.google.android.apps.nbu.files
+com.google.android.setupwizard
+com.motorola.camera5
+"
+
+WORK_DISABLE_LIST="
+com.motorola.ccc.ota
+com.motorola.ccc.devicemanagement
+com.motorola.batterycare
+com.motorola.thermalservice
+com.motorola.sarcontrol
+com.motorola.hce
+com.google.android.as
+com.google.android.as.oss
 "
 
 optimize_user() {
@@ -239,12 +259,8 @@ optimize_user() {
     settings put --user "$u" system dtmf_tone 0
     settings put --user "$u" system haptic_feedback_enabled 0
     settings put --user "$u" secure charging_vibration_enabled 0
-    settings put --user "$u" secure double_tap_to_sleep 1
     settings put --user "$u" secure lock_screen_allow_private_notifications 0
     settings put --user "$u" secure send_action_app_error 0
-
-    pm enable --user "$u" com.google.mainline.telemetry >/dev/null 2>&1
-    pm enable --user "$u" com.google.mainline.adservices >/dev/null 2>&1
 
     for app in com.amazon.appmanager com.motorola.paks com.motorola.paks.notification com.motorola.ccc.devicemanagement com.payjoy.access; do
         cmd appops set --user "$u" "$app" RUN_IN_BACKGROUND ignore >/dev/null 2>&1
@@ -266,6 +282,9 @@ optimize_user() {
         for p in $WORK_UNINSTALL_LIST; do
             pm uninstall --user "$u" "$p" >/dev/null 2>&1
         done
+        for p in $WORK_DISABLE_LIST; do
+            pm disable-user --user "$u" "$p" >/dev/null 2>&1
+        done
     fi
 
     if ! grep -qx "$u" "$CLEANED_FILE" 2>/dev/null; then
@@ -276,7 +295,7 @@ optimize_user() {
 USERS=$(pm list users | sed -n 's/.*UserInfo{\([0-9]*\):.*/\1/p')
 [ -z "$USERS" ] && USERS="0"
 for u in $USERS; do
-    if grep -qx "$u" "$CLEANED_FILE" 2>/dev/null; then
+    if [ "$FORCE" = 0 ] && grep -qx "$u" "$CLEANED_FILE" 2>/dev/null; then
         if ! pm list packages -e --user "$u" | grep -qE "com\.motorola\.moto|com\.aura\.oobe\.vodafone|com\.taboola\.mip"; then
             continue
         fi

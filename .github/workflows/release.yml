@@ -18,7 +18,7 @@ jobs:
       - name: Package moto_stock_opt.zip & fetch meta-overlayfs
         run: |
           mkdir -p build
-          cp -r action.sh customize.sh module.prop optimize.sh service.sh system.prop uninstall.sh product build/
+          cp -r action.sh customize.sh module.prop optimize.sh service.sh system.prop uninstall.sh system build/
           cd build
           zip -r ../moto_stock_opt.zip .
           cd ..
