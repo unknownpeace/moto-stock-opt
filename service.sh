@@ -13,6 +13,13 @@ sleep 6
 
 echo "$(date): moto_stock_opt v2.0 service started" > "$LOG_FILE"
 
+RP=$(command -v resetprop 2>/dev/null || echo /data/adb/ksu/bin/resetprop)
+if [ -x "$RP" ]; then
+    "$RP" -n ro.boot.verifiedbootstate green 2>/dev/null || true
+    "$RP" -n ro.boot.vbmeta.device_state locked 2>/dev/null || true
+    "$RP" -n ro.boot.flash.locked 1 2>/dev/null || true
+fi
+
 # 1. Wi-Fi 5GHz (DE)
 (
     for _i in $(seq 1 20); do

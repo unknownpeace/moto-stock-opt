@@ -1,6 +1,6 @@
 id=moto_stock_opt
 name=Moto G56 Stock Optimizer
-version=v2.0
-versionCode=5
+version=v2.1
+versionCode=6
 author=neko
 description=Оптимизатор Moto G56 5G (Android 16 / Kernel 6.12): UFS I/O + Uclamp + fq_codel, отключение телеметрии MTK/Moto, дедупликация Work-профиля, Wi-Fi 5GHz (DE), 120Hz/0.5x, AmazonAppManager overlay.
