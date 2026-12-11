@@ -95,7 +95,6 @@ com.motorola.att.phone.extensions
 com.motorola.vzw.pco.extensions.pcoreceiver
 com.motorola.omadm.vzw
 com.google.android.printservice.recommendation
-com.google.android.apps.youtube.music
 com.google.android.videos
 com.google.android.feedback
 com.google.android.apps.tachyon
