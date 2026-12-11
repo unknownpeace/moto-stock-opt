@@ -1,5 +1,6 @@
 #!/system/bin/sh
-ui_print "- Installing Moto G56 Stock Optimizer v2.2..."
+MOD_VER=$(sed -n 's/^version=//p' "$MODPATH/module.prop" 2>/dev/null | head -n 1)
+ui_print "- Installing Moto G56 Stock Optimizer ${MOD_VER:-v2.5}..."
 chown -R 0:0 "$MODPATH"
 find "$MODPATH" -type d -exec chmod 0755 {} +
 find "$MODPATH" -type f -exec chmod 0644 {} +
