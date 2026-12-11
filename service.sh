@@ -11,7 +11,8 @@ while [ "$(getprop sys.boot_completed)" != "1" ]; do
 done
 sleep 6
 
-echo "$(date): moto_stock_opt v2.0 service started" > "$LOG_FILE"
+VER=$(sed -n 's/^version=//p' "$MODDIR/module.prop" 2>/dev/null | head -n 1)
+echo "$(date): moto_stock_opt ${VER:-v2.2} service started" > "$LOG_FILE"
 
 RP=$(command -v resetprop 2>/dev/null || echo /data/adb/ksu/bin/resetprop)
 if [ -x "$RP" ]; then
@@ -48,14 +49,21 @@ for q in /sys/block/sd*/queue; do
     fi
 done
 
-# 4. Uclamp UI smoothness & background power cap
-[ -w /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive ] && echo 1 > /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 2>/dev/null || true
-[ -w /dev/cpuctl/top-app/cpu.uclamp.min ] && echo 10 > /dev/cpuctl/top-app/cpu.uclamp.min 2>/dev/null || true
+(
+    sleep 20
+    for q in /sys/block/sd*/queue; do
+        [ -w "$q/read_ahead_kb" ] && echo 128 > "$q/read_ahead_kb" 2>/dev/null || true
+    done
+) </dev/null >/dev/null 2>&1 &
+
+# 4. Uclamp background power cap (top-app is managed dynamically by MTK PowerHAL)
 [ -w /dev/cpuctl/background/cpu.uclamp.max ] && echo 50 > /dev/cpuctl/background/cpu.uclamp.max 2>/dev/null || true
 [ -w /dev/cpuctl/system-background/cpu.uclamp.max ] && echo 60 > /dev/cpuctl/system-background/cpu.uclamp.max 2>/dev/null || true
 
-# 5. MediaTek GED debug log suppression
+# 5. MediaTek GED / modem logger & ART statsd suppression
 [ -w /sys/module/ged/parameters/gpu_opp_logs_enable ] && echo 0 > /sys/module/ged/parameters/gpu_opp_logs_enable 2>/dev/null || true
+setprop ctl.stop emdlogger 2>/dev/null || true
+setprop persist.device_config.runtime_native.metrics.write-to-statsd false 2>/dev/null || true
 
 # 6. Global Display, Freezer, Privacy
 settings put system peak_refresh_rate 120.0
@@ -84,4 +92,4 @@ done
 # 7. Optimize any new or uncleaned user profiles
 sh "$MODDIR/optimize.sh"
 
-echo "$(date): moto_stock_opt v2.0 finished cleanly" >> "$LOG_FILE"
+echo "$(date): moto_stock_opt ${VER:-v2.2} finished cleanly" >> "$LOG_FILE"

@@ -6,7 +6,7 @@
 - **Wi-Fi 5 ГГц (`DE`)**: принудительная установка региона Wi-Fi `DE` для стабильной работы всех каналов 5 ГГц (`service.sh` + `system.prop`).
 - **Система и плавность**: `120 Hz` (30–120 Гц), анимации `0.5x`, `cached_apps_freezer`, отключение лишних сканирований Wi-Fi/BLE и телеметрии.
 - **Тишина и батарея**: отключение лишних системных звуков и виброотклика (с сохранением вибрации клавиатуры), оптимизация фоновых ограничений.
-- **Маскировка `AmazonAppManager`**: через OverlayFS (`product/app/AmazonAppManager/.replace`).
+- **Маскировка `AmazonAppManager`**: через OverlayFS (`system/product/priv-app/AmazonAppManager/AmazonAppManager.apk (0-byte overlay)`).
 - **Очистка bloatware и новых профилей**: деблоат стокового мусора (`optimize.sh`) для основного и новых пользователей Android (Work Profile / Island / Shelter), плюс кнопка **Action** в KernelSU Manager для мгновенной очистки нового профиля.
 
 ## Установка

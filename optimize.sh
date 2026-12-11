@@ -26,6 +26,10 @@ com.motorola.installer
 com.motorola.carriersettingsext
 com.motorola.entitlement
 com.motorola.appdirectedsmsproxy
+com.google.mainline.adservices
+com.android.devicelockcontroller
+com.motorola.smart5g
+com.motorola.ccc
 "
 
 UNINSTALL_LIST="
@@ -195,7 +199,6 @@ com.google.android.apps.maps
 com.google.android.apps.photos
 com.google.android.gm
 com.motorola.dolby.dolbyui
-com.motorola.securevault
 com.motorola.personalize
 com.motorola.sstservice
 com.android.printspooler
@@ -270,12 +273,15 @@ optimize_user() {
     done
     cmd appops set --user "$u" com.motorola.paks.notification WAKE_LOCK ignore >/dev/null 2>&1
 
+    _en_pkgs=$(pm list packages -e --user "$u" 2>/dev/null | sed 's/^package://')
+    _all_pkgs=$(pm list packages --user "$u" 2>/dev/null | sed 's/^package://')
+
     for p in $DISABLE_LIST; do
-        pm disable-user --user "$u" "$p" >/dev/null 2>&1
+        printf '%s\n' "$_en_pkgs" | grep -qx "$p" && pm disable-user --user "$u" "$p" >/dev/null 2>&1
     done
 
     for p in $UNINSTALL_LIST; do
-        pm uninstall --user "$u" "$p" >/dev/null 2>&1
+        printf '%s\n' "$_all_pkgs" | grep -qx "$p" && pm uninstall --user "$u" "$p" >/dev/null 2>&1
     done
 
     if [ "$u" != "0" ] && { cmd user list 2>/dev/null | grep -E "UserInfo\{${u}:.*MANAGED_PROFILE" >/dev/null 2>&1 || pm list users | grep -E "UserInfo\{${u}:Work:" >/dev/null 2>&1; }; then
