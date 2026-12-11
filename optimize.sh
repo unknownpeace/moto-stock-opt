@@ -68,8 +68,6 @@ com.facebook.katana
 com.facebook.system
 com.facebook.appmanager
 com.facebook.services
-com.google.android.googlequicksearchbox
-com.google.android.apps.bard
 com.google.android.apps.subscriptions.red
 com.google.android.apps.adm
 com.google.android.apps.walletnfcrel
@@ -221,7 +219,6 @@ com.android.theme.icon.pebble
 com.android.theme.icon.round
 com.android.theme.icon.roundedrect
 com.android.theme.icon.teardrop
-com.google.android.apps.wallpaper
 com.android.DeviceAsWebcam
 "
 
