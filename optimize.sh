@@ -1,6 +1,6 @@
 #!/system/bin/sh
 STATE_DIR="/data/adb/moto_stock_opt"
-CLEANED_FILE="$STATE_DIR/cleaned_v4"
+CLEANED_FILE="$STATE_DIR/cleaned_v5"
 LOG_FILE="$STATE_DIR/opt.log"
 FORCE=0
 [ "$1" = "--force" ] && FORCE=1
@@ -213,6 +213,18 @@ com.android.DeviceAsWebcam
 "
 
 HARD_BG_RESTRICT_LIST="
+com.openai.chatgpt
+com.roblox.client
+org.mozilla.firefox
+com.google.android.apps.translate
+com.google.android.apps.labs.language.tailwind
+com.google.android.apps.docs.editors.slides
+org.localsend.localsend_app
+org.zwanoo.android.speedtest
+app.morphe.manager
+org.kaijinlab.tap_ducky
+com.discord
+com.google.android.apps.youtube.creator
 com.google.android.apps.nbu.files
 com.google.android.apps.docs
 com.google.android.apps.maps
@@ -261,6 +273,10 @@ com.google.android.as.oss
 "
 
 WORK_BG_RESTRICT_LIST="
+ru.yota.android
+com.vk.im
+ru.oneme.app
+ru.sberbankmobile
 com.yandex.browser
 ru.yandex.yandexmaps
 ru.tander.magnit
