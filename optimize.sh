@@ -1,6 +1,6 @@
 #!/system/bin/sh
 STATE_DIR="/data/adb/moto_stock_opt"
-CLEANED_FILE="$STATE_DIR/cleaned_v3"
+CLEANED_FILE="$STATE_DIR/cleaned_v4"
 LOG_FILE="$STATE_DIR/opt.log"
 FORCE=0
 [ "$1" = "--force" ] && FORCE=1
@@ -186,11 +186,6 @@ com.google.android.overlay.gmsconfig.photos
 com.google.android.overlay.gmsconfig.searchselector
 com.android.wifi.resources.overlay.WifiVodafoneOverlay
 com.motorola.msimsettings.overlay
-com.google.android.apps.nbu.files
-com.google.android.apps.docs
-com.google.android.apps.maps
-com.google.android.apps.photos
-com.google.android.gm
 com.motorola.dolby.dolbyui
 com.motorola.personalize
 com.motorola.sstservice
@@ -218,6 +213,11 @@ com.android.DeviceAsWebcam
 "
 
 HARD_BG_RESTRICT_LIST="
+com.google.android.apps.nbu.files
+com.google.android.apps.docs
+com.google.android.apps.maps
+com.google.android.apps.photos
+com.google.android.gm
 com.google.android.apps.bard
 com.google.android.googlequicksearchbox
 com.google.android.ondevicepersonalization.services
@@ -245,7 +245,6 @@ com.google.android.printservice.recommendation
 com.android.dreams.basic
 com.android.bips
 com.android.vending
-com.google.android.apps.nbu.files
 com.google.android.setupwizard
 com.motorola.camera5
 "
