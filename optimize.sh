@@ -1,6 +1,6 @@
 #!/system/bin/sh
 STATE_DIR="/data/adb/moto_stock_opt"
-CLEANED_FILE="$STATE_DIR/cleaned_v5"
+CLEANED_FILE="$STATE_DIR/cleaned_v6"
 LOG_FILE="$STATE_DIR/opt.log"
 FORCE=0
 [ "$1" = "--force" ] && FORCE=1
@@ -273,6 +273,9 @@ com.google.android.as.oss
 "
 
 WORK_BG_RESTRICT_LIST="
+ru.rutube.app
+com.vk.vkvideo
+com.wildberries.ru
 ru.yota.android
 com.vk.im
 ru.oneme.app
@@ -290,11 +293,10 @@ com.vkontakte.android
 apply_hard_bg_restrict() {
     _u="$1"
     _pkg="$2"
-    _wake="$3"
     dumpsys deviceidle whitelist "-$_pkg" >/dev/null 2>&1
-    cmd appops set --user "$_u" "$_pkg" RUN_ANY_IN_BACKGROUND deny >/dev/null 2>&1
-    cmd appops set --user "$_u" "$_pkg" RUN_IN_BACKGROUND deny >/dev/null 2>&1
-    [ "$_wake" = "1" ] && cmd appops set --user "$_u" "$_pkg" WAKE_LOCK ignore >/dev/null 2>&1
+    cmd appops set --user "$_u" "$_pkg" RUN_ANY_IN_BACKGROUND ignore >/dev/null 2>&1
+    cmd appops set --user "$_u" "$_pkg" RUN_IN_BACKGROUND ignore >/dev/null 2>&1
+    cmd appops set --user "$_u" "$_pkg" WAKE_LOCK ignore >/dev/null 2>&1
     am set-standby-bucket --user "$_u" "$_pkg" restricted >/dev/null 2>&1
 }
 
@@ -332,7 +334,7 @@ optimize_user() {
     done
 
     for p in $HARD_BG_RESTRICT_LIST; do
-        printf '%s\n' "$_all_pkgs" | grep -qx "$p" && apply_hard_bg_restrict "$u" "$p" 0
+        printf '%s\n' "$_all_pkgs" | grep -qx "$p" && apply_hard_bg_restrict "$u" "$p"
     done
 
     if [ "$u" != "0" ] && { cmd user list 2>/dev/null | grep -E "UserInfo\{${u}:.*MANAGED_PROFILE" >/dev/null 2>&1 || pm list users | grep -E "UserInfo\{${u}:Work:" >/dev/null 2>&1; }; then
@@ -343,7 +345,7 @@ optimize_user() {
             pm disable-user --user "$u" "$p" >/dev/null 2>&1
         done
         for p in $WORK_BG_RESTRICT_LIST; do
-            printf '%s\n' "$_all_pkgs" | grep -qx "$p" && apply_hard_bg_restrict "$u" "$p" 1
+            printf '%s\n' "$_all_pkgs" | grep -qx "$p" && apply_hard_bg_restrict "$u" "$p"
         done
     fi
 
