@@ -1,6 +1,6 @@
 #!/system/bin/sh
 STATE_DIR="/data/adb/moto_stock_opt"
-CLEANED_FILE="$STATE_DIR/cleaned_v6"
+CLEANED_FILE="$STATE_DIR/cleaned_v7"
 LOG_FILE="$STATE_DIR/opt.log"
 FORCE=0
 [ "$1" = "--force" ] && FORCE=1
@@ -305,13 +305,6 @@ optimize_user() {
     echo "$(date): optimizing user $u" >> "$LOG_FILE"
 
     settings put --user "$u" secure user_setup_complete 1
-    settings put --user "$u" system screen_off_timeout 120000
-    settings put --user "$u" system sound_effects_enabled 0
-    settings put --user "$u" system lockscreen_sounds_enabled 0
-    settings put --user "$u" system dtmf_tone 0
-    settings put --user "$u" system haptic_feedback_enabled 0
-    settings put --user "$u" secure charging_vibration_enabled 0
-    settings put --user "$u" secure lock_screen_allow_private_notifications 0
     settings put --user "$u" secure send_action_app_error 0
 
     for app in com.amazon.appmanager com.motorola.paks com.motorola.paks.notification com.motorola.ccc.devicemanagement com.payjoy.access; do
