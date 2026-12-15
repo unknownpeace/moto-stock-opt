@@ -1,6 +1,6 @@
 #!/system/bin/sh
 STATE_DIR="/data/adb/moto_stock_opt"
-CLEANED_FILE="$STATE_DIR/cleaned_v2"
+CLEANED_FILE="$STATE_DIR/cleaned_v3"
 LOG_FILE="$STATE_DIR/opt.log"
 FORCE=0
 [ "$1" = "--force" ] && FORCE=1
@@ -25,7 +25,6 @@ com.motorola.android.provisioning
 com.motorola.installer
 com.motorola.carriersettingsext
 com.motorola.entitlement
-com.motorola.appdirectedsmsproxy
 com.google.mainline.adservices
 com.android.devicelockcontroller
 com.motorola.smart5g
@@ -70,7 +69,6 @@ com.facebook.appmanager
 com.facebook.services
 com.google.android.apps.subscriptions.red
 com.google.android.apps.adm
-com.google.android.apps.walletnfcrel
 com.google.android.apps.safetyhub
 com.google.android.marvin.talkback
 com.google.android.accessibility.switchaccess
@@ -105,7 +103,6 @@ com.google.ar.core
 com.google.android.apps.turbo
 com.google.android.gms.location.history
 com.google.ambient.streaming
-com.google.android.apps.restore
 com.linkedin.android
 com.motorola.account
 com.motorola.moto
@@ -190,7 +187,6 @@ com.google.android.overlay.gmsconfig.searchselector
 com.android.wifi.resources.overlay.WifiVodafoneOverlay
 com.motorola.msimsettings.overlay
 com.google.android.apps.nbu.files
-com.google.android.calendar
 com.google.android.apps.docs
 com.google.android.apps.maps
 com.google.android.apps.photos
@@ -221,6 +217,24 @@ com.android.theme.icon.teardrop
 com.android.DeviceAsWebcam
 "
 
+HARD_BG_RESTRICT_LIST="
+com.google.android.apps.bard
+com.google.android.googlequicksearchbox
+com.google.android.ondevicepersonalization.services
+com.motorola.securevault
+com.google.android.apps.docs.editors.docs
+com.google.android.apps.photosgo
+org.frknkrc44.hma_oss
+com.instagram.android
+tv.twitch.android.app
+jp.pxv.android
+com.github.libretube
+com.deniscerri.ytdl
+org.proninyaroslav.libretorrent
+com.foxdebug.acodefree
+com.foxdebug.acode
+"
+
 WORK_UNINSTALL_LIST="
 com.google.android.contacts
 com.google.android.deskclock
@@ -246,6 +260,28 @@ com.motorola.hce
 com.google.android.as
 com.google.android.as.oss
 "
+
+WORK_BG_RESTRICT_LIST="
+com.yandex.browser
+ru.yandex.yandexmaps
+ru.tander.magnit
+ru.pyaterochka.app.browser
+ru.ozon.app.android
+ru.vk.store
+ru.rostel
+com.vkontakte.android
+"
+
+apply_hard_bg_restrict() {
+    _u="$1"
+    _pkg="$2"
+    _wake="$3"
+    dumpsys deviceidle whitelist "-$_pkg" >/dev/null 2>&1
+    cmd appops set --user "$_u" "$_pkg" RUN_ANY_IN_BACKGROUND deny >/dev/null 2>&1
+    cmd appops set --user "$_u" "$_pkg" RUN_IN_BACKGROUND deny >/dev/null 2>&1
+    [ "$_wake" = "1" ] && cmd appops set --user "$_u" "$_pkg" WAKE_LOCK ignore >/dev/null 2>&1
+    am set-standby-bucket --user "$_u" "$_pkg" restricted >/dev/null 2>&1
+}
 
 optimize_user() {
     u="$1"
@@ -280,12 +316,19 @@ optimize_user() {
         printf '%s\n' "$_all_pkgs" | grep -qx "$p" && pm uninstall --user "$u" "$p" >/dev/null 2>&1
     done
 
+    for p in $HARD_BG_RESTRICT_LIST; do
+        printf '%s\n' "$_all_pkgs" | grep -qx "$p" && apply_hard_bg_restrict "$u" "$p" 0
+    done
+
     if [ "$u" != "0" ] && { cmd user list 2>/dev/null | grep -E "UserInfo\{${u}:.*MANAGED_PROFILE" >/dev/null 2>&1 || pm list users | grep -E "UserInfo\{${u}:Work:" >/dev/null 2>&1; }; then
         for p in $WORK_UNINSTALL_LIST; do
             pm uninstall --user "$u" "$p" >/dev/null 2>&1
         done
         for p in $WORK_DISABLE_LIST; do
             pm disable-user --user "$u" "$p" >/dev/null 2>&1
+        done
+        for p in $WORK_BG_RESTRICT_LIST; do
+            printf '%s\n' "$_all_pkgs" | grep -qx "$p" && apply_hard_bg_restrict "$u" "$p" 1
         done
     fi
 
