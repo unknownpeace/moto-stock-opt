@@ -1,6 +1,6 @@
 #!/system/bin/sh
 STATE_DIR="/data/adb/moto_stock_opt"
-CLEANED_FILE="$STATE_DIR/cleaned_v8"
+CLEANED_FILE="$STATE_DIR/cleaned_v9"
 LOG_FILE="$STATE_DIR/opt.log"
 FORCE=0
 [ "$1" = "--force" ] && FORCE=1
@@ -248,6 +248,13 @@ com.deniscerri.ytdl
 org.proninyaroslav.libretorrent
 com.foxdebug.acodefree
 com.foxdebug.acode
+ceui.pixiv.pshaft
+net.orb.orb
+com.msob7y.namida
+sh.termrover.app
+com.kunzisoft.keepass.free
+com.google.android.keep
+com.google.android.apps.tasks
 "
 
 WORK_UNINSTALL_LIST="
@@ -292,6 +299,8 @@ ru.ozon.app.android
 ru.vk.store
 ru.rostel
 com.vkontakte.android
+ru.foodfox.client
+ru.nspk.mirpay
 "
 
 apply_hard_bg_restrict() {
