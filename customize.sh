@@ -6,5 +6,5 @@ find "$MODPATH" -type d -exec chmod 0755 {} +
 find "$MODPATH" -type f -exec chmod 0644 {} +
 chmod 0755 "$MODPATH"/*.sh
 mkdir -p "$MODPATH/system/product/priv-app/AmazonAppManager"
-rm -f /data/adb/moto_stock_opt/cleaned_users /data/adb/moto_stock_opt/cleaned_v2 /data/adb/moto_stock_opt/cleaned_v3 /data/adb/moto_stock_opt/cleaned_v4 /data/adb/moto_stock_opt/cleaned_v5 /data/adb/moto_stock_opt/cleaned_v6 /data/adb/moto_stock_opt/cleaned_v7
+rm -f /data/adb/moto_stock_opt/cleaned_users /data/adb/moto_stock_opt/cleaned_v2 /data/adb/moto_stock_opt/cleaned_v3 /data/adb/moto_stock_opt/cleaned_v4 /data/adb/moto_stock_opt/cleaned_v5 /data/adb/moto_stock_opt/cleaned_v6 /data/adb/moto_stock_opt/cleaned_v7 /data/adb/moto_stock_opt/cleaned_v8
 ui_print "- Done! Reboot to apply system.prop & overlay."

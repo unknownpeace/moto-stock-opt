@@ -1,6 +1,6 @@
 id=moto_stock_opt
 name=Moto G56 Stock Optimizer
-version=v3.1
-versionCode=16
+version=v3.2
+versionCode=17
 author=neko
 description=Чистый оптимизатор Moto G56 5G (Android 16 / Kernel 6.12): деблоат и тихие фоновые ограничения (user 0 + Work), отключение телеметрии MTK/Moto и RAM Boost, Wi-Fi 5GHz (DE), AmazonAppManager overlay.

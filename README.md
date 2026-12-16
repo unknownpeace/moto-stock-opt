@@ -19,11 +19,11 @@
 ### 3. Деблоат системы (`optimize.sh`)
 - **Основной профиль (`user 0`):**
   - **`UNINSTALL_LIST` (178 пакетов):** предустановленные игры (15 шт.), рекламные установщики и партнёрский спам (`dti`, `aura`, `ironsource`, `taboola`, `facebook`, `inmobi`, `brapps`, `playautoinstallext`, `smartfeed`), телеметрия Moto/MTK/Google (`motocare`, `bug2go`, `lifetimedata`, `modemstats`, `appforecast`, `ccc.notification`, `federatedcompute`, `ondevicepersonalization`), корпоративный MDM (`com.motorola.enterprise.*`), ненужные оболочки и хабы Moto (`motocit`, `demo`, `gamemode`, `spaces`, `om`, `mobiledesktop`, `Ready For`, `personalize`, `dolbyui`), операторские оверлеи и неиспользуемые сервисы (`Meet`, `Google TV`, `Digital Wellbeing`, `Android Auto`).
-  - **`DISABLE_LIST` (20 пакетов):** `payjoy.access`, `devicelockcontroller`, `ccc.ota`, `ccc.devicemanagement`, `paks.notification`, `entitlement`, `carriersettingsext`, `smart5g`, `securevault`, `safetycore`, `adservices` и др.
+  - **`DISABLE_LIST` (21 пакет):** `com.google.android.as`, `payjoy.access`, `devicelockcontroller`, `ccc.ota`, `ccc.devicemanagement`, `paks.notification`, `entitlement`, `carriersettingsext`, `smart5g`, `securevault`, `safetycore`, `adservices` и др.
 - **Рабочий профиль (`user 10` / Island / Shelter):**
   - **`WORK_UNINSTALL_LIST` (11 пакетов):** удаление дублей базовых приложений (Контакты, Часы, Калькулятор, Звонилка, Сообщения, Камера, Play Маркет, Мастер настройки, печать).
   - **`WORK_DISABLE_LIST` (8 пакетов):** отключение дублирующихся служб (`ccc.ota`, `ccc.devicemanagement`, `batterycare`, `thermalservice`, `sarcontrol`, `com.motorola.hce`, `com.google.android.as*`).
-- **Повторный запуск:** маркер `cleaned_v7` предотвращает лишний прогон при каждой перезагрузке; при установке новых приложений можно нажать кнопку **Action** в KernelSU Manager (`optimize.sh --force`).
+- **Повторный запуск:** маркер `cleaned_v8` предотвращает лишний прогон при каждой перезагрузке; при установке новых приложений можно нажать кнопку **Action** в KernelSU Manager (`optimize.sh --force`).
 
 ### 4. Тихие фоновые ограничения (`apply_hard_bg_restrict`)
 Для выбранных приложений применяется официальный тихий стек без спама ошибками и циклов перезапуска:
@@ -36,7 +36,7 @@
 - **`HARD_BG_RESTRICT_LIST` (основной и общие профили — 20 пакетов):**
   - **Google:** Фото (`apps.photos`), Диск (`apps.docs`), Карты (`apps.maps`), Gmail (`gm`), Файлы (`nbu.files`), Документы (`editors.docs`), Презентации (`editors.slides`), Переводчик (`translate`), Photos Go (`photosgo`), Приложение Google (`googlequicksearchbox`), `ondevicepersonalization.services`.
   - **ИИ-клиенты:** Gemini (`apps.bard`), ChatGPT (`com.openai.chatgpt`), NotebookLM (`labs.language.tailwind`).
-  - **Медиа, игры и утилиты:** Twitch, Pixiv, LibreTube, YTDLnis, LibreTorrent, Discord, Instagram, Roblox, Творческая студия YouTube, Acode (Free/Pro), Speedtest, LocalSend, Morphe Manager, TapDucky, Hide My Applist, `com.motorola.securevault`.
+  - **Медиа, игры и утилиты:** YouTube (`com.google.android.youtube`), YouTube Music (`com.google.android.apps.youtube.music`), Twitch, Pixiv, LibreTube, YTDLnis, LibreTorrent, Discord, Instagram, Roblox, Творческая студия YouTube, Acode (Free/Pro), Speedtest, LocalSend, Morphe Manager, TapDucky, Hide My Applist, `com.motorola.securevault`.
 - **`WORK_BG_RESTRICT_LIST` (дополнительно в Рабочем профиле — 15 пакетов):**
   - RuTube (`ru.rutube.app`), VK Видео (`com.vk.vkvideo`), Wildberries (`com.wildberries.ru`), Ozon (`ru.ozon.app.android`), Магнит (`ru.tander.magnit`), Пятёрочка (`ru.pyaterochka.app.browser`), RuStore (`ru.vk.store`), Госуслуги (`ru.rostel`), СберБанк (`ru.sberbankmobile`), Yota (`ru.yota.android`), MAX (`ru.oneme.app`), VK Мессенджер (`com.vk.im`), VK (`com.vkontakte.android`), Яндекс Браузер (`com.yandex.browser`), Яндекс Карты (`ru.yandex.yandexmaps`).
 

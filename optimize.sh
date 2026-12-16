@@ -1,6 +1,6 @@
 #!/system/bin/sh
 STATE_DIR="/data/adb/moto_stock_opt"
-CLEANED_FILE="$STATE_DIR/cleaned_v7"
+CLEANED_FILE="$STATE_DIR/cleaned_v8"
 LOG_FILE="$STATE_DIR/opt.log"
 FORCE=0
 [ "$1" = "--force" ] && FORCE=1
@@ -9,6 +9,7 @@ mkdir -p "$STATE_DIR"
 touch "$CLEANED_FILE"
 
 DISABLE_LIST="
+com.google.android.as
 com.google.android.adservices.api
 com.payjoy.access
 com.android.traceur
@@ -213,6 +214,8 @@ com.android.DeviceAsWebcam
 "
 
 HARD_BG_RESTRICT_LIST="
+com.google.android.youtube
+com.google.android.apps.youtube.music
 com.openai.chatgpt
 com.roblox.client
 org.mozilla.firefox
@@ -262,6 +265,7 @@ com.motorola.camera5
 "
 
 WORK_DISABLE_LIST="
+com.google.android.as
 com.motorola.ccc.ota
 com.motorola.ccc.devicemanagement
 com.motorola.batterycare
