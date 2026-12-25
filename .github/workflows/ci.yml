@@ -1,0 +1,26 @@
+name: Moto Stock Opt CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check shell scripts syntax & LF line endings
+        run: |
+          set -e
+          for f in action.sh customize.sh optimize.sh service.sh uninstall.sh; do
+            [ -f "$f" ] || continue
+            if grep -q $'\r' "$f"; then
+              echo "::error file=$f::CRLF line ending detected"
+              exit 1
+            fi
+            sh -n "$f"
+          done
+          echo "All shell scripts passed sh -n and LF checks."

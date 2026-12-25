@@ -235,8 +235,6 @@ com.google.android.apps.photos
 com.google.android.gm
 com.google.android.apps.bard
 com.google.android.googlequicksearchbox
-com.google.android.ondevicepersonalization.services
-com.motorola.securevault
 com.google.android.apps.docs.editors.docs
 com.google.android.apps.photosgo
 org.frknkrc44.hma_oss
@@ -255,6 +253,13 @@ sh.termrover.app
 com.kunzisoft.keepass.free
 com.google.android.keep
 com.google.android.apps.tasks
+com.anthropic.claude
+com.github.android
+com.rhmsoft.edit
+de.felixnuesse.extract
+in.hridayan.ashell
+ru.zdevs.zarchiver
+com.emanuelef.remote_capture
 "
 
 WORK_UNINSTALL_LIST="
@@ -279,7 +284,6 @@ com.motorola.batterycare
 com.motorola.thermalservice
 com.motorola.sarcontrol
 com.motorola.hce
-com.google.android.as
 com.google.android.as.oss
 "
 
@@ -301,6 +305,7 @@ ru.rostel
 com.vkontakte.android
 ru.foodfox.client
 ru.nspk.mirpay
+ru.dodopizza.app
 "
 
 apply_hard_bg_restrict() {

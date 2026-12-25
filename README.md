@@ -23,7 +23,7 @@
 - **Рабочий профиль (`user 10` / Island / Shelter):**
   - **`WORK_UNINSTALL_LIST` (11 пакетов):** удаление дублей базовых приложений (Контакты, Часы, Калькулятор, Звонилка, Сообщения, Камера, Play Маркет, Мастер настройки, печать).
   - **`WORK_DISABLE_LIST` (8 пакетов):** отключение дублирующихся служб (`ccc.ota`, `ccc.devicemanagement`, `batterycare`, `thermalservice`, `sarcontrol`, `com.motorola.hce`, `com.google.android.as*`).
-- **Повторный запуск:** маркер `cleaned_v8` предотвращает лишний прогон при каждой перезагрузке; при установке новых приложений можно нажать кнопку **Action** в KernelSU Manager (`optimize.sh --force`).
+- **Повторный запуск:** маркер `cleaned_v9` предотвращает лишний прогон при каждой перезагрузке; при установке новых приложений можно нажать кнопку **Action** в KernelSU Manager (`optimize.sh --force`).
 
 ### 4. Тихие фоновые ограничения (`apply_hard_bg_restrict`)
 Для выбранных приложений применяется официальный тихий стек без спама ошибками и циклов перезапуска:
@@ -33,12 +33,12 @@
 
 Приложения нормально открываются и работают вручную, но полностью спят в фоне после закрытия.
 
-- **`HARD_BG_RESTRICT_LIST` (основной и общие профили — 20 пакетов):**
-  - **Google:** Фото (`apps.photos`), Диск (`apps.docs`), Карты (`apps.maps`), Gmail (`gm`), Файлы (`nbu.files`), Документы (`editors.docs`), Презентации (`editors.slides`), Переводчик (`translate`), Photos Go (`photosgo`), Приложение Google (`googlequicksearchbox`), `ondevicepersonalization.services`.
-  - **ИИ-клиенты:** Gemini (`apps.bard`), ChatGPT (`com.openai.chatgpt`), NotebookLM (`labs.language.tailwind`).
-  - **Медиа, игры и утилиты:** YouTube (`com.google.android.youtube`), YouTube Music (`com.google.android.apps.youtube.music`), Twitch, Pixiv, LibreTube, YTDLnis, LibreTorrent, Discord, Instagram, Roblox, Творческая студия YouTube, Acode (Free/Pro), Speedtest, LocalSend, Morphe Manager, TapDucky, Hide My Applist, `com.motorola.securevault`.
-- **`WORK_BG_RESTRICT_LIST` (дополнительно в Рабочем профиле — 15 пакетов):**
-  - RuTube (`ru.rutube.app`), VK Видео (`com.vk.vkvideo`), Wildberries (`com.wildberries.ru`), Ozon (`ru.ozon.app.android`), Магнит (`ru.tander.magnit`), Пятёрочка (`ru.pyaterochka.app.browser`), RuStore (`ru.vk.store`), Госуслуги (`ru.rostel`), СберБанк (`ru.sberbankmobile`), Yota (`ru.yota.android`), MAX (`ru.oneme.app`), VK Мессенджер (`com.vk.im`), VK (`com.vkontakte.android`), Яндекс Браузер (`com.yandex.browser`), Яндекс Карты (`ru.yandex.yandexmaps`).
+- **`HARD_BG_RESTRICT_LIST` (основной и общие профили — 46 пакетов):**
+  - **Google:** Фото (`apps.photos`), Диск (`apps.docs`), Карты (`apps.maps`), Gmail (`gm`), Файлы (`nbu.files`), Документы (`editors.docs`), Презентации (`editors.slides`), Переводчик (`translate`), Photos Go (`photosgo`), Приложение Google (`googlequicksearchbox`), Google Keep (`keep`), Google Задачи (`apps.tasks`).
+  - **ИИ-клиенты:** Gemini (`apps.bard`), ChatGPT (`com.openai.chatgpt`), Claude (`com.anthropic.claude`), NotebookLM (`labs.language.tailwind`).
+  - **Медиа, игры и утилиты:** YouTube (`com.google.android.youtube`), YouTube Music (`com.google.android.apps.youtube.music`), Twitch, Pixiv, LibreTube, YTDLnis, LibreTorrent, Discord, Instagram, Roblox, Творческая студия YouTube, Acode (Free/Pro), Speedtest, LocalSend, Morphe Manager, TapDucky, Hide My Applist, GitHub (`com.github.android`), QuickEdit (`com.rhmsoft.edit`), Extract (`de.felixnuesse.extract`), aShell (`in.hridayan.ashell`), ZArchiver (`ru.zdevs.zarchiver`), PCAPdroid (`com.emanuelef.remote_capture`), TermRover, KeePassDX, Namida, Orb.
+- **`WORK_BG_RESTRICT_LIST` (дополнительно в Рабочем профиле — 18 пакетов):**
+  - RuTube (`ru.rutube.app`), VK Видео (`com.vk.vkvideo`), Wildberries (`com.wildberries.ru`), Ozon (`ru.ozon.app.android`), Магнит (`ru.tander.magnit`), Пятёрочка (`ru.pyaterochka.app.browser`), Додо Пицца (`ru.dodopizza.app`), Яндекс Еда / FoodFox (`ru.foodfox.client`), RuStore (`ru.vk.store`), Госуслуги (`ru.rostel`), СберБанк (`ru.sberbankmobile`), Mir Pay (`ru.nspk.mirpay`), Yota (`ru.yota.android`), MAX (`ru.oneme.app`), VK Мессенджер (`com.vk.im`), VK (`com.vkontakte.android`), Яндекс Браузер (`com.yandex.browser`), Яндекс Карты (`ru.yandex.yandexmaps`).
 
 ### Защищённые исключения (не трогаются модулем)
 - **Система и защита батареи:** `com.motorola.actions` (ограничение зарядки 80% и базовые жесты).

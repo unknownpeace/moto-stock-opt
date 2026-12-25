@@ -12,7 +12,7 @@ done
 sleep 6
 
 VER=$(sed -n 's/^version=//p' "$MODDIR/module.prop" 2>/dev/null | head -n 1)
-echo "$(date): moto_stock_opt ${VER:-v3.1} service started" > "$LOG_FILE"
+echo "$(date): moto_stock_opt ${VER:-v3.4} service started" > "$LOG_FILE"
 
 RP=$(command -v resetprop 2>/dev/null || echo /data/adb/ksu/bin/resetprop)
 if [ -x "$RP" ]; then
@@ -52,4 +52,4 @@ settings put global ram_expand_size 0
 # 4. Optimize any new or uncleaned user profiles
 sh "$MODDIR/optimize.sh"
 
-echo "$(date): moto_stock_opt ${VER:-v3.1} finished cleanly" >> "$LOG_FILE"
+echo "$(date): moto_stock_opt ${VER:-v3.4} finished cleanly" >> "$LOG_FILE"
